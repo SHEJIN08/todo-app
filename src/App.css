@@ -1,28 +1,17 @@
-/* --- 1. GLOBAL & BACKGROUND STYLING --- */
-body {
-  margin: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: #f4f7f6; /* A soft, modern light gray/blue background */
-  color: #333;
-}
-
-/* --- 2. MAIN APP CONTAINER --- */
+/* --- MAIN APP CONTAINER --- */
 .App {
+  width: 100%;
   max-width: 600px;
-  margin: 50px auto; /* Centers the box horizontally and pushes it down 50px */
-  background: white;
+  margin: 40px auto; 
   padding: 30px;
+  background: var(--bg);
   border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* Adds a professional soft shadow */
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow); /* Using the shadow from your index.css! */
+  text-align: left; /* Overriding the center alignment from #root for our list */
 }
 
-h1 {
-  text-align: center;
-  color: #2c3e50;
-  margin-bottom: 35px;
-}
-
-/* --- 3. FORM STYLING --- */
+/* --- FORM STYLING --- */
 .add-task-form {
   display: flex;
   gap: 10px;
@@ -31,37 +20,38 @@ h1 {
 
 .add-task-form input {
   padding: 12px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--border);
   border-radius: 6px;
+  font-family: var(--sans);
   font-size: 1rem;
-  outline: none; /* Removes the default harsh blue outline */
+  background: var(--code-bg); /* Using your code background for inputs */
+  color: var(--text-h);
+  outline: none;
+  flex-grow: 1;
 }
 
 .add-task-form input:focus {
-  border-color: #3498db; /* Highlights the border when typing */
-}
-
-.add-task-form input[type="text"] {
-  flex-grow: 1; /* Makes the text bar take up all remaining space */
+  border-color: var(--accent); /* Uses your custom purple accent! */
+  box-shadow: 0 0 0 2px var(--accent-bg);
 }
 
 .add-task-form button {
   padding: 12px 20px;
-  background-color: #3498db;
-  color: white;
+  background-color: var(--accent);
+  color: #fff; /* Keeping this white so it pops on the accent color */
   border: none;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 1rem;
-  font-weight: bold;
-  transition: background-color 0.2s ease;
+  font-family: var(--sans);
+  font-weight: 500;
+  transition: opacity 0.2s ease;
 }
 
 .add-task-form button:hover {
-  background-color: #2980b9; /* Darkens slightly when hovered */
+  opacity: 0.8;
 }
 
-/* --- 4. TASK LIST & ITEMS STYLING --- */
+/* --- TASK LIST & ITEMS STYLING --- */
 .task-list {
   list-style: none;
   padding: 0;
@@ -73,62 +63,62 @@ h1 {
   gap: 12px;
   margin: 10px 0;
   padding: 15px;
-  background-color: #fcfcfc;
-  border: 1px solid #eee;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
   border-radius: 8px;
   transition: transform 0.1s ease;
 }
 
 .task-item:hover {
-  transform: translateX(5px); /* Creates a neat little pop-out effect on hover */
-  border-color: #ddd;
+  transform: translateX(5px);
+  border-color: var(--accent-border);
 }
 
-/* Buttons inside the list (Edit, Delete, Save, Cancel) */
+/* Buttons inside the list */
 .task-item button {
   padding: 8px 12px;
   border: none;
   border-radius: 4px;
   cursor: pointer;
   font-size: 0.9rem;
-  background-color: #ecf0f1;
+  background-color: var(--social-bg);
+  color: var(--text-h);
   transition: background-color 0.2s;
 }
 
 .task-item button:hover {
-  background-color: #bdc3c7;
+  background-color: var(--border);
 }
 
-/* Specific styling for the delete button */
 .task-item button.delete-btn {
-  background-color: #ffeaea;
+  background-color: rgba(231, 76, 60, 0.1);
   color: #e74c3c;
 }
 
 .task-item button.delete-btn:hover {
-  background-color: #ffcccc;
+  background-color: rgba(231, 76, 60, 0.2);
 }
 
-/* Checkbox styling */
 .task-item input[type="checkbox"] {
   width: 18px;
   height: 18px;
   cursor: pointer;
+  accent-color: var(--accent);
 }
 
-/* --- 5. CONDITIONAL CLASSES --- */
+/* --- CONDITIONAL CLASSES --- */
 .task-completed {
   text-decoration: line-through;
-  color: #95a5a6;
-  background-color: #fdfdfd;
+  color: var(--text);
+  opacity: 0.6;
 }
 
 .task-active {
-  color: #2c3e50;
+  color: var(--text-h);
 }
 
 .task-deadline {
   font-size: 0.85rem;
-  color: #e67e22; /* A nice orange for deadlines */
+  color: var(--accent); 
   font-weight: 500;
 }
